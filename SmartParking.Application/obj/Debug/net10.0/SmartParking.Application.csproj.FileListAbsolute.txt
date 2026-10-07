@@ -1,0 +1,15 @@
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.csproj.AssemblyReference.cache
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.AssemblyInfoInputs.cache
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.AssemblyInfo.cs
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.csproj.CoreCompileInputs.cache
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\bin\Debug\net10.0\SmartParking.Application.deps.json
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\bin\Debug\net10.0\SmartParking.Application.dll
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\bin\Debug\net10.0\SmartParking.Application.pdb
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\bin\Debug\net10.0\SmartParking.Domain.dll
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\bin\Debug\net10.0\SmartParking.Domain.pdb
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartPar.61EB95DE.Up2Date
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.dll
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\refint\SmartParking.Application.dll
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\SmartParking.Application.pdb
+C:\Users\Dell\Documents\SmartParking\SmartParking.Application\obj\Debug\net10.0\ref\SmartParking.Application.dll

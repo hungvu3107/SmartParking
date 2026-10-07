@@ -1,0 +1,693 @@
+using SmartParking.Application.Services;
+using SmartParking.Domain.DomainModels;
+using SmartParking.Domain.Enums;
+using SmartParking.Infrastructure.Repositories;
+using SmartParking.Application.Interfaces;
+using SmartParking.Infrastructure.Data;
+
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+var connectionString =
+    "Data Source=smartparking.db";
+
+var databaseInitializer =
+    new DatabaseInitializer(connectionString);
+
+databaseInitializer.Initialize();
+
+Console.WriteLine("Database khởi tạo thành công.");
+
+Console.WriteLine("===== SMART PARKING =====");
+
+
+// ==========================
+// 1. TẠO REPOSITORY
+// ==========================
+
+IVehicleRepository vehicleRepository =
+    new SqliteVehicleRepository(connectionString);
+
+IParkingSlotRepository slotRepository =
+    new SqliteParkingSlotRepository(connectionString);
+
+IParkingSessionRepository sessionRepository =
+    new SqliteParkingSessionRepository(connectionString);
+
+
+// ==========================
+// 2. TẠO SERVICE
+// ==========================
+
+var parkingService = new ParkingService();
+var pricingService = new PricingService();
+
+
+// ==========================
+// 3. TẠO VEHICLE
+// ==========================
+
+var vehicle = new Vehicle
+{
+    ID = 1,
+    LicensePlate = "29A1-12345",
+    VehicleType = VehicleType.Motorcycle
+};
+
+
+// Lưu xe vào repository
+if (vehicleRepository.GetById(vehicle.ID) == null &&
+    vehicleRepository.GetByLicensePlate(vehicle.LicensePlate) == null)
+{
+    vehicleRepository.Add(vehicle);
+}
+else
+{
+    Console.WriteLine("Vehicle đã tồn tại trong database.");
+}
+
+
+// ==========================
+// 4. TẠO PARKING SLOT
+// ==========================
+
+var slot = new ParkingSlot
+{
+    ID = 1,
+    SlotNumber = "A01",
+    Status = ParkingSlotStatus.Available
+};
+
+if (slotRepository.GetById(slot.ID) == null &&
+    slotRepository.GetBySlotNumber(slot.SlotNumber) == null)
+{
+    slotRepository.Add(slot);
+}
+else
+{
+    Console.WriteLine("ParkingSlot đã tồn tại trong database.");
+}
+
+
+Console.WriteLine();
+Console.WriteLine("===== TRƯỚC CHECK-IN =====");
+
+Console.WriteLine($"Biển số: {vehicle.LicensePlate}");
+Console.WriteLine($"Loại xe: {vehicle.VehicleType}");
+Console.WriteLine($"Chỗ đỗ: {slot.SlotNumber}");
+Console.WriteLine($"Trạng thái slot: {slot.Status}");
+
+
+// ==========================
+// 5. CHECK-IN
+// ==========================
+
+var session = parkingService.CheckIn(vehicle, slot);
+
+
+// ==========================
+// 6. LƯU SESSION
+// ==========================
+
+sessionRepository.Add(session);
+
+
+Console.WriteLine();
+Console.WriteLine("===== SAU CHECK-IN =====");
+
+Console.WriteLine($"Vehicle ID: {session.VehicleID}");
+Console.WriteLine($"Slot ID: {session.ParkingSlot}");
+Console.WriteLine($"Thời gian vào: {session.EntryTime}");
+Console.WriteLine($"Trạng thái session: {session.Status}");
+Console.WriteLine($"Trạng thái slot: {slot.Status}");
+
+
+// ==========================
+// 7. TÌM SESSION ĐANG ACTIVE
+// ==========================
+
+ParkingSession? activeSession =
+    sessionRepository.GetActiveSessionByVehicleId(vehicle.ID);
+
+
+// ==========================
+// 8. KIỂM TRA NULL
+// ==========================
+
+if (activeSession == null)
+{
+    Console.WriteLine("Không tìm thấy lượt gửi xe đang hoạt động.");
+    return;
+}
+
+
+// ==========================
+// 9. CHECK-OUT
+// ==========================
+
+decimal money = parkingService.CheckOut(
+    activeSession,
+    slot,
+    vehicle,
+    pricingService
+);
+sessionRepository.Update(activeSession);
+
+slotRepository.Update(slot);
+Console.WriteLine();
+Console.WriteLine("===== SESSION TRONG SQLITE =====");
+
+foreach (var p in sessionRepository.GetAll())
+{
+    Console.WriteLine(
+        $"ID: {p.ID} | " +
+        $"VehicleID: {p.VehicleID} | " +
+        $"SlotID: {p.ParkingSlot} | " +
+        $"Status: {p.Status} | " +
+        $"Fee: {p.Fee:N0}"
+    );
+}
+
+
+// ==========================
+// 10. IN KẾT QUẢ CHECK-OUT
+// ==========================
+
+Console.WriteLine();
+Console.WriteLine("===== SAU CHECK-OUT =====");
+
+Console.WriteLine($"Thời gian ra: {activeSession.ExitTime}");
+Console.WriteLine($"Tiền gửi xe: {money:N0} VNĐ");
+Console.WriteLine($"Trạng thái session: {activeSession.Status}");
+Console.WriteLine($"Trạng thái slot: {slot.Status}");
+
+
+// ==========================
+// 11. IN DANH SÁCH VEHICLE
+// ==========================
+
+Console.WriteLine();
+Console.WriteLine("===== DANH SÁCH XE =====");
+
+foreach (var v in vehicleRepository.GetAll())
+{
+    Console.WriteLine(
+        $"ID: {v.ID} | Biển số: {v.LicensePlate} | Loại: {v.VehicleType}"
+    );
+}
+
+
+// ==========================
+// 12. IN DANH SÁCH SLOT
+// ==========================
+
+Console.WriteLine();
+Console.WriteLine("===== DANH SÁCH CHỖ ĐỖ =====");
+
+foreach (var s in slotRepository.GetAll())
+{
+    Console.WriteLine(
+        $"ID: {s.ID} | Slot: {s.SlotNumber} | Status: {s.Status}"
+    );
+}
+
+
+// ==========================
+// 13. IN DANH SÁCH SESSION
+// ==========================
+
+Console.WriteLine();
+Console.WriteLine("===== DANH SÁCH LƯỢT GỬI =====");
+
+foreach (var p in sessionRepository.GetAll())
+{
+    Console.WriteLine(
+        $"VehicleID: {p.VehicleID} | " +
+        $"SlotID: {p.ParkingSlot} | " +
+        $"Vào: {p.EntryTime} | " +
+        $"Ra: {p.ExitTime} | " +
+        $"Status: {p.Status} | " +
+        $"Fee: {p.Fee:N0}"
+    );
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST 1: VEHICLE ID KHÔNG TỒN TẠI =====");
+
+Vehicle? notFoundVehicle = vehicleRepository.GetById(999);
+
+if (notFoundVehicle == null)
+{
+    Console.WriteLine("PASS: Không tìm thấy Vehicle ID = 999");
+}
+else
+{
+    Console.WriteLine("FAIL: Lại tìm thấy Vehicle không tồn tại");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST 2: BIỂN SỐ KHÔNG TỒN TẠI =====");
+
+Vehicle? notFoundPlate =
+    vehicleRepository.GetByLicensePlate("99X-99999");
+
+if (notFoundPlate == null)
+{
+    Console.WriteLine("PASS: Không tìm thấy biển số 99X-99999");
+}
+else
+{
+    Console.WriteLine("FAIL: Tìm thấy biển số không tồn tại");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST 3: KHÔNG CÓ ACTIVE SESSION =====");
+
+ParkingSession? noActiveSession =
+    sessionRepository.GetActiveSessionByVehicleId(vehicle.ID);
+
+if (noActiveSession == null)
+{
+    Console.WriteLine("PASS: Xe không còn Active Session");
+}
+else
+{
+    Console.WriteLine("FAIL: Vẫn tìm thấy Active Session");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST TRÙNG VEHICLE ID =====");
+
+var duplicateIdVehicle = new Vehicle
+{
+    ID = 1,
+    LicensePlate = "88A-88888",
+    VehicleType = VehicleType.Car
+};
+
+try
+{
+    vehicleRepository.Add(duplicateIdVehicle);
+
+    Console.WriteLine("FAIL: Vẫn thêm được Vehicle trùng ID");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"PASS: {ex.Message}");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST TRÙNG BIỂN SỐ =====");
+
+var duplicatePlateVehicle = new Vehicle
+{
+    ID = 999,
+    LicensePlate = "29A1-12345",
+    VehicleType = VehicleType.Car
+};
+
+try
+{
+    vehicleRepository.Add(duplicatePlateVehicle);
+
+    Console.WriteLine("FAIL: Vẫn thêm được biển số trùng");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"PASS: {ex.Message}");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST TRÙNG SLOT ID =====");
+
+var duplicateIdSlot = new ParkingSlot
+{
+    ID = 1,
+    SlotNumber = "B99",
+    Status = ParkingSlotStatus.Available
+};
+
+try
+{
+    slotRepository.Add(duplicateIdSlot);
+
+    Console.WriteLine("FAIL: Vẫn thêm được Slot trùng ID");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"PASS: {ex.Message}");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST TRÙNG SLOT NUMBER =====");
+
+var duplicateNumberSlot = new ParkingSlot
+{
+    ID = 999,
+    SlotNumber = "A01",
+    Status = ParkingSlotStatus.Available
+};
+
+try
+{
+    slotRepository.Add(duplicateNumberSlot);
+
+    Console.WriteLine("FAIL: Vẫn thêm được SlotNumber trùng");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"PASS: {ex.Message}");
+}
+var sqliteVehicle = new Vehicle
+{
+    ID = 100,
+    LicensePlate = "29A-10000",
+    VehicleType = VehicleType.Motorcycle
+};
+
+// Chỉ thêm nếu xe chưa tồn tại
+if (vehicleRepository.GetById(sqliteVehicle.ID) == null)
+{
+    vehicleRepository.Add(sqliteVehicle);
+
+    Console.WriteLine("Đã lưu Vehicle vào SQLite.");
+}
+else
+{
+    Console.WriteLine("Vehicle đã tồn tại trong SQLite.");
+}
+if (vehicleRepository.GetById(vehicle.ID) == null)
+{
+    vehicleRepository.Add(vehicle);
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST ENTITY FRAMEWORK CORE =====");
+
+using var db = new SmartParkingDbContext();
+
+var efVehicle = db.Vehicles
+    .FirstOrDefault(v => v.ID == 200);
+
+if (efVehicle == null)
+{
+    efVehicle = new Vehicle
+    {
+        ID = 200,
+        LicensePlate = "30A-EF200",
+        VehicleType = VehicleType.Car
+    };
+
+    db.Vehicles.Add(efVehicle);
+
+    db.SaveChanges();
+
+    Console.WriteLine("Đã thêm Vehicle bằng EF Core.");
+}
+else
+{
+    Console.WriteLine("Vehicle EF đã tồn tại.");
+}
+var savedEfVehicle = db.Vehicles
+    .FirstOrDefault(v => v.ID == 200);
+
+if (savedEfVehicle != null)
+{
+    Console.WriteLine($"ID: {savedEfVehicle.ID}");
+    Console.WriteLine($"Biển số: {savedEfVehicle.LicensePlate}");
+    Console.WriteLine($"Loại xe: {savedEfVehicle.VehicleType}");
+}
+else
+{
+    Console.WriteLine("Không tìm thấy Vehicle trong EF database.");
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST EF VEHICLE REPOSITORY =====");
+
+using var efDb = new SmartParkingDbContext();
+
+IVehicleRepository efVehicleRepository =
+    new EfVehicleRepository(efDb);
+
+var vehicle300 =
+    efVehicleRepository.GetById(300);
+
+if (vehicle300 == null)
+{
+    vehicle300 = new Vehicle
+    {
+        ID = 300,
+        LicensePlate = "30A-EF300",
+        VehicleType = VehicleType.Car
+    };
+
+    efVehicleRepository.Add(vehicle300);
+
+    Console.WriteLine("Đã thêm Vehicle ID 300 bằng EfVehicleRepository.");
+}
+else
+{
+    Console.WriteLine("Vehicle ID 300 đã tồn tại.");
+}
+
+var vehicleFromEfRepository =
+    efVehicleRepository.GetById(300);
+
+if (vehicleFromEfRepository != null)
+{
+    Console.WriteLine(
+        $"ID: {vehicleFromEfRepository.ID} | " +
+        $"Biển số: {vehicleFromEfRepository.LicensePlate} | " +
+        $"Loại: {vehicleFromEfRepository.VehicleType}"
+    );
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST EF PARKING SLOT REPOSITORY =====");
+
+using var slotDb = new SmartParkingDbContext();
+
+IParkingSlotRepository efSlotRepository =
+    new EfParkingSlotRepository(slotDb);
+
+var efSlot = efSlotRepository.GetById(10);
+
+if (efSlot == null)
+{
+    efSlot = new ParkingSlot
+    {
+        ID = 10,
+        SlotNumber = "EF-A10",
+        Status = ParkingSlotStatus.Available
+    };
+
+    efSlotRepository.Add(efSlot);
+
+    Console.WriteLine("Đã thêm ParkingSlot bằng EF.");
+}
+else
+{
+    Console.WriteLine("ParkingSlot EF đã tồn tại.");
+}
+
+var savedSlot =
+    efSlotRepository.GetById(10);
+
+if (savedSlot != null)
+{
+    Console.WriteLine(
+        $"ID: {savedSlot.ID} | " +
+        $"Slot: {savedSlot.SlotNumber} | " +
+        $"Status: {savedSlot.Status}"
+    );
+}
+Console.WriteLine();
+Console.WriteLine("===== TEST EF PARKING SESSION REPOSITORY =====");
+
+using var sessionDb = new SmartParkingDbContext();
+
+IParkingSessionRepository efSessionRepository =
+    new EfParkingSessionRepository(sessionDb);
+
+var activeEfSession =
+    efSessionRepository.GetActiveSessionByVehicleId(300);
+
+if (activeEfSession == null)
+{
+    var newSession = new ParkingSession
+    {
+        VehicleID = 300,
+        ParkingSlot = 10,
+        EntryTime = DateTime.Now,
+        ExitTime = null,
+        Fee = 0,
+        Status = ParkingSessionStatus.Active
+    };
+
+    efSessionRepository.Add(newSession);
+
+    Console.WriteLine(
+        $"Đã thêm ParkingSession EF, ID = {newSession.ID}"
+    );
+}
+else
+{
+    Console.WriteLine(
+        $"Đã có Active Session ID = {activeEfSession.ID}"
+    );
+}
+Console.WriteLine();
+Console.WriteLine("======================================");
+Console.WriteLine("===== TEST CHECK-IN / CHECK-OUT EF =====");
+Console.WriteLine("======================================");
+
+using var parkingEfDb = new SmartParkingDbContext();
+
+IVehicleRepository parkingEfVehicleRepository =
+    new EfVehicleRepository(parkingEfDb);
+
+IParkingSlotRepository parkingEfSlotRepository =
+    new EfParkingSlotRepository(parkingEfDb);
+
+IParkingSessionRepository parkingEfSessionRepository =
+    new EfParkingSessionRepository(parkingEfDb);
+
+var efParkingService = new ParkingService();
+
+var efPricingService = new PricingService();
+var parkingEfVehicle =
+    parkingEfVehicleRepository.GetById(400);
+
+if (parkingEfVehicle == null)
+{
+    parkingEfVehicle = new Vehicle
+    {
+        ID = 400,
+        LicensePlate = "30A-EF400",
+        VehicleType = VehicleType.Motorcycle
+    };
+
+    parkingEfVehicleRepository.Add(parkingEfVehicle);
+
+    Console.WriteLine("Đã tạo Vehicle EF ID = 400.");
+}
+else
+{
+    Console.WriteLine("Vehicle EF ID = 400 đã tồn tại.");
+}
+var parkingEfSlot =
+    parkingEfSlotRepository.GetById(20);
+
+if (parkingEfSlot == null)
+{
+    parkingEfSlot = new ParkingSlot
+    {
+        ID = 20,
+        SlotNumber = "EF-A20",
+        Status = ParkingSlotStatus.Available
+    };
+
+    parkingEfSlotRepository.Add(parkingEfSlot);
+
+    Console.WriteLine("Đã tạo ParkingSlot EF ID = 20.");
+}
+else
+{
+    Console.WriteLine("ParkingSlot EF ID = 20 đã tồn tại.");
+}
+var oldActiveEfSession =
+    parkingEfSessionRepository
+        .GetActiveSessionByVehicleId(parkingEfVehicle.ID);
+        ParkingSession currentEfSession;
+
+if (oldActiveEfSession == null)
+{
+    Console.WriteLine();
+    Console.WriteLine("===== EF TRƯỚC CHECK-IN =====");
+
+    Console.WriteLine(
+        $"Biển số: {parkingEfVehicle.LicensePlate}"
+    );
+
+    Console.WriteLine(
+        $"Slot: {parkingEfSlot.SlotNumber}"
+    );
+
+    Console.WriteLine(
+        $"Status slot: {parkingEfSlot.Status}"
+    );
+
+    currentEfSession =
+        efParkingService.CheckIn(
+            parkingEfVehicle,
+            parkingEfSlot
+        );
+
+    parkingEfSlotRepository.Update(parkingEfSlot);
+
+    parkingEfSessionRepository.Add(currentEfSession);
+
+    Console.WriteLine();
+    Console.WriteLine("===== EF SAU CHECK-IN =====");
+
+    Console.WriteLine(
+        $"Session ID: {currentEfSession.ID}"
+    );
+
+    Console.WriteLine(
+        $"Session Status: {currentEfSession.Status}"
+    );
+
+    Console.WriteLine(
+        $"Slot Status: {parkingEfSlot.Status}"
+    );
+}
+else
+{
+    currentEfSession = oldActiveEfSession;
+
+    Console.WriteLine(
+        $"Đã có Active Session ID = {currentEfSession.ID}"
+    );
+}
+Console.WriteLine();
+Console.WriteLine("===== EF CHECK-OUT =====");
+
+decimal efMoney =
+    efParkingService.CheckOut(
+        currentEfSession,
+        parkingEfSlot,
+        parkingEfVehicle,
+        efPricingService
+    );
+    parkingEfSessionRepository.Update(currentEfSession);
+
+parkingEfSlotRepository.Update(parkingEfSlot);
+Console.WriteLine(
+    $"Session ID: {currentEfSession.ID}"
+);
+
+Console.WriteLine(
+    $"Thời gian vào: {currentEfSession.EntryTime}"
+);
+
+Console.WriteLine(
+    $"Thời gian ra: {currentEfSession.ExitTime}"
+);
+
+Console.WriteLine(
+    $"Tiền: {efMoney:N0} VNĐ"
+);
+
+Console.WriteLine(
+    $"Session Status: {currentEfSession.Status}"
+);
+
+Console.WriteLine(
+    $"Slot Status: {parkingEfSlot.Status}"
+);
+Console.WriteLine();
+Console.WriteLine("===== LỊCH SỬ SESSION TRONG EF =====");
+
+var efSessions =
+    parkingEfSessionRepository.GetAll();
+
+foreach (var s in efSessions)
+{
+    Console.WriteLine(
+        $"ID: {s.ID} | " +
+        $"VehicleID: {s.VehicleID} | " +
+        $"SlotID: {s.ParkingSlot} | " +
+        $"Status: {s.Status} | " +
+        $"Fee: {s.Fee:N0}"
+    );
+}

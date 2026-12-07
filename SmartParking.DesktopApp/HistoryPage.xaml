@@ -1,0 +1,574 @@
+<UserControl x:Class="SmartParking.DesktopApp.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Margin="34,28,34,34">
+
+
+                <!-- ================================================= -->
+                <!-- HEADER -->
+                <!-- ================================================= -->
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+
+                    <StackPanel>
+
+                        <TextBlock Text="Lịch sử gửi xe"
+                                   Style="{StaticResource PageTitleStyle}"/>
+
+                        <TextBlock Text="Theo dõi toàn bộ lượt phương tiện đã và đang gửi trong hệ thống."
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,2,0,0"/>
+
+                    </StackPanel>
+
+
+                    <Button Grid.Column="1"
+                            Width="102"
+                            Height="40"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="RefreshHistoryButton_Click">
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center">
+
+                            <TextBlock Text=""
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Làm mới"
+                                       Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- KPI -->
+                <!-- ================================================= -->
+
+                <Grid Margin="0,26,0,0">
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="16"/>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="16"/>
+
+                        <ColumnDefinition Width="*"/>
+
+                    </Grid.ColumnDefinitions>
+
+
+                    <!-- TOTAL -->
+
+                    <Border Grid.Column="0"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="78"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="TỔNG LƯỢT GỬI"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="TotalSessionsTextBlock"
+                                           Text="0"
+                                           FontSize="30"
+                                           FontWeight="SemiBold"
+                                           Foreground="#111827"
+                                           Margin="0,7,0,0"/>
+
+                                <TextBlock Text="Toàn bộ dữ liệu ghi nhận"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+
+                            <!-- DECORATIVE CHART -->
+
+                            <Grid Grid.Column="1"
+                                  Width="64"
+                                  Height="52"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center">
+
+                                <Path Stroke="#C7D2FE"
+                                      StrokeThickness="2"
+                                      Opacity="0.9"
+                                      Data="M 2,39 C 11,35 15,25 23,28 C 31,31 34,16 42,18 C 50,20 53,8 62,11"/>
+
+                                <Ellipse Width="6"
+                                         Height="6"
+                                         Fill="#6366F1"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Top"
+                                         Margin="0,8,0,0"/>
+
+                            </Grid>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <!-- ACTIVE -->
+
+                    <Border Grid.Column="2"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="66"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="ĐANG TRONG BÃI"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="ActiveSessionsTextBlock"
+                                           Text="0"
+                                           FontSize="30"
+                                           FontWeight="SemiBold"
+                                           Foreground="#2563EB"
+                                           Margin="0,7,0,0"/>
+
+                                <TextBlock Text="Lượt gửi đang hoạt động"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+
+                            <Border Grid.Column="1"
+                                    Width="50"
+                                    Height="50"
+                                    CornerRadius="14"
+                                    Background="#EFF6FF"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+
+                                <TextBlock Text=""
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="18"
+                                           Foreground="#2563EB"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <!-- COMPLETED -->
+
+                    <Border Grid.Column="4"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="66"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="ĐÃ HOÀN TẤT"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="CompletedSessionsTextBlock"
+                                           Text="0"
+                                           FontSize="30"
+                                           FontWeight="SemiBold"
+                                           Foreground="#15803D"
+                                           Margin="0,7,0,0"/>
+
+                                <TextBlock Text="Phương tiện đã ra khỏi bãi"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+
+                            <Border Grid.Column="1"
+                                    Width="50"
+                                    Height="50"
+                                    CornerRadius="14"
+                                    Background="#ECFDF3"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+
+                                <TextBlock Text=""
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="17"
+                                           Foreground="#16A34A"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- FILTER -->
+                <!-- ================================================= -->
+
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="18"
+                        Margin="0,24,0,0">
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+
+                            <ColumnDefinition Width="*"/>
+
+                            <ColumnDefinition Width="16"/>
+
+                            <ColumnDefinition Width="180"/>
+
+                            <ColumnDefinition Width="12"/>
+
+                            <ColumnDefinition Width="180"/>
+
+                        </Grid.ColumnDefinitions>
+
+
+                        <!-- SEARCH -->
+
+                        <StackPanel>
+
+                            <TextBlock Text="Tìm kiếm"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#475467"
+                                       Margin="0,0,0,7"/>
+
+                            <Border Height="44"
+                                    Background="White"
+                                    BorderBrush="#E4E7EC"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+
+                                        <ColumnDefinition Width="42"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                    </Grid.ColumnDefinitions>
+
+
+                                    <TextBlock Text=""
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="13"
+                                               Foreground="#98A2B3"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+
+                                    <TextBox x:Name="SearchLicensePlateTextBox"
+                                             Grid.Column="1"
+                                             Height="42"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Padding="0"
+                                             FontSize="12"
+                                             VerticalContentAlignment="Center"
+                                             TextChanged="SearchLicensePlateTextBox_TextChanged"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </StackPanel>
+
+
+                        <!-- STATUS -->
+
+                        <StackPanel Grid.Column="2">
+
+                            <TextBlock Text="Trạng thái"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#475467"
+                                       Margin="0,0,0,7"/>
+
+                            <ComboBox x:Name="StatusFilterComboBox"
+                                      Height="44"
+                                      SelectedIndex="0"
+                                      SelectionChanged="StatusFilterComboBox_SelectionChanged">
+
+                                <ComboBoxItem Content="Tất cả"
+                                              Tag="All"/>
+
+                                <ComboBoxItem Content="Đang gửi"
+                                              Tag="Active"/>
+
+                                <ComboBoxItem Content="Đã hoàn tất"
+                                              Tag="Completed"/>
+
+                            </ComboBox>
+
+                        </StackPanel>
+
+
+                        <!-- TIME -->
+
+                        <StackPanel Grid.Column="4">
+
+                            <TextBlock Text="Thời gian"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#475467"
+                                       Margin="0,0,0,7"/>
+
+                            <ComboBox x:Name="TimeFilterComboBox"
+                                      Height="44"
+                                      SelectedIndex="0"
+                                      SelectionChanged="TimeFilterComboBox_SelectionChanged">
+
+                                <ComboBoxItem Content="Tất cả thời gian"
+                                              Tag="All"/>
+
+                                <ComboBoxItem Content="Hôm nay"
+                                              Tag="Today"/>
+
+                                <ComboBoxItem Content="7 ngày gần đây"
+                                              Tag="7Days"/>
+
+                                <ComboBoxItem Content="30 ngày gần đây"
+                                              Tag="30Days"/>
+
+                            </ComboBox>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- TABLE -->
+                <!-- ================================================= -->
+
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="0"
+                        Margin="0,20,0,0">
+
+                    <StackPanel>
+
+
+                        <!-- TABLE HEADER -->
+
+                        <Grid Margin="20,18,20,14">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="1.2*"/>
+
+                                <ColumnDefinition Width="0.85*"/>
+
+                                <ColumnDefinition Width="0.62*"/>
+
+                                <ColumnDefinition Width="1.25*"/>
+
+                                <ColumnDefinition Width="1.25*"/>
+
+                                <ColumnDefinition Width="0.85*"/>
+
+                                <ColumnDefinition Width="0.95*"/>
+
+                                <ColumnDefinition Width="1.05*"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock Grid.Column="0"
+                                       Text="BIỂN SỐ"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="LOẠI XE"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="VỊ TRÍ"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="3"
+                                       Text="THỜI GIAN VÀO"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="4"
+                                       Text="THỜI GIAN RA"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="5"
+                                       Text="PHÍ"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="6"
+                                       Text="GỬI XE"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="7"
+                                       Text="THANH TOÁN"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                        </Grid>
+
+
+                        <Border Height="1"
+                                Background="#EEF1F5"/>
+
+
+                        <!-- DYNAMIC ROWS -->
+
+                        <StackPanel x:Name="HistoryRowsPanel"/>
+
+
+                        <!-- EMPTY -->
+
+                        <Border x:Name="EmptyHistoryBorder"
+                                Visibility="Collapsed"
+                                Padding="30,46">
+
+                            <StackPanel HorizontalAlignment="Center">
+
+                                <Border Width="52"
+                                        Height="52"
+                                        Background="#F8FAFC"
+                                        CornerRadius="16">
+
+                                    <TextBlock Text=""
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="20"
+                                               Foreground="#98A2B3"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+                                </Border>
+
+                                <TextBlock Text="Không tìm thấy lượt gửi xe"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="#475467"
+                                           Margin="0,12,0,0"/>
+
+                                <TextBlock Text="Thử thay đổi từ khóa hoặc bộ lọc."
+                                           FontSize="10"
+                                           Foreground="#98A2B3"
+                                           Margin="0,4,0,0"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+
+                        <!-- FOOTER -->
+
+                        <Border BorderBrush="#EEF1F5"
+                                BorderThickness="0,1,0,0"
+                                Padding="20,14">
+
+                            <TextBlock x:Name="ResultCountTextBlock"
+                                       Text="0 kết quả"
+                                       FontSize="10"
+                                       Foreground="#98A2B3"/>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

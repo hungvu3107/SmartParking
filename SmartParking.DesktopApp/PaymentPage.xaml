@@ -1,0 +1,613 @@
+<UserControl x:Class="SmartParking.DesktopApp.PaymentPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <UserControl.Resources>
+
+        <!-- Compact payment action -->
+
+        <Style x:Key="PaymentActionButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="32"/>
+
+            <Setter Property="MinHeight"
+                    Value="0"/>
+
+            <Setter Property="Padding"
+                    Value="12,0"/>
+
+            <Setter Property="Background"
+                    Value="#EEF2FF"/>
+
+            <Setter Property="Foreground"
+                    Value="#4F46E5"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontSize"
+                    Value="9"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}"/>
+
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ActionBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ActionBorder"
+                                        Property="Background"
+                                        Value="#E0E7FF"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="ActionBorder"
+                                        Property="Background"
+                                        Value="#C7D2FE"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Margin="34,28,34,34">
+
+
+                <!-- ================================================= -->
+                <!-- HEADER -->
+                <!-- ================================================= -->
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="Auto"/>
+
+                    </Grid.ColumnDefinitions>
+
+
+                    <StackPanel>
+
+                        <TextBlock Text="Thanh toán"
+                                   Style="{StaticResource PageTitleStyle}"/>
+
+                        <TextBlock Text="Quản lý hóa đơn và ghi nhận các khoản thanh toán của bãi xe."
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,2,0,0"/>
+
+                    </StackPanel>
+
+
+                    <Button Grid.Column="1"
+                            Width="102"
+                            Height="40"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="RefreshPaymentButton_Click">
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center">
+
+                            <TextBlock Text=""
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock Text="Làm mới"
+                                       Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- KPI -->
+                <!-- ================================================= -->
+
+                <Grid Margin="0,26,0,0">
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="16"/>
+
+                        <ColumnDefinition Width="*"/>
+
+                        <ColumnDefinition Width="16"/>
+
+                        <ColumnDefinition Width="*"/>
+
+                    </Grid.ColumnDefinitions>
+
+
+                    <!-- TOTAL -->
+
+                    <Border Grid.Column="0"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="66"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="TỔNG HÓA ĐƠN"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="TotalPaymentsTextBlock"
+                                           Text="0"
+                                           FontSize="30"
+                                           FontWeight="SemiBold"
+                                           Foreground="#111827"
+                                           Margin="0,7,0,0"/>
+
+                                <TextBlock Text="Hóa đơn đã phát sinh"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+
+                            <Border Grid.Column="1"
+                                    Width="50"
+                                    Height="50"
+                                    CornerRadius="14"
+                                    Background="#EEF2FF"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+
+                                <TextBlock Text=""
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="18"
+                                           Foreground="#4F46E5"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <!-- PENDING -->
+
+                    <Border Grid.Column="2"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="66"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="CHỜ THANH TOÁN"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="PendingPaymentsTextBlock"
+                                           Text="0"
+                                           FontSize="30"
+                                           FontWeight="SemiBold"
+                                           Foreground="#D97706"
+                                           Margin="0,7,0,0"/>
+
+                                <TextBlock Text="Hóa đơn cần xử lý"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,5,0,0"/>
+
+                            </StackPanel>
+
+
+                            <Border Grid.Column="1"
+                                    Width="50"
+                                    Height="50"
+                                    CornerRadius="14"
+                                    Background="#FFF7ED"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+
+                                <TextBlock Text="!"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="#D97706"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <!-- PAID -->
+
+                    <Border Grid.Column="4"
+                            Style="{StaticResource KpiCardStyle}"
+                            Height="132">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="66"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <StackPanel VerticalAlignment="Center">
+
+                                <TextBlock Text="ĐÃ THU"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="#8A94A6"/>
+
+                                <TextBlock x:Name="PaidRevenueTextBlock"
+                                           Text="0 đ"
+                                           FontSize="25"
+                                           FontWeight="SemiBold"
+                                           Foreground="#15803D"
+                                           Margin="0,8,0,0"/>
+
+                                <TextBlock Text="Doanh thu đã thanh toán"
+                                           FontSize="9"
+                                           Foreground="#98A2B3"
+                                           Margin="0,6,0,0"/>
+
+                            </StackPanel>
+
+
+                            <Border Grid.Column="1"
+                                    Width="50"
+                                    Height="50"
+                                    CornerRadius="14"
+                                    Background="#ECFDF3"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+
+                                <TextBlock Text=""
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="17"
+                                           Foreground="#16A34A"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- FILTER -->
+                <!-- ================================================= -->
+
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="18"
+                        Margin="0,24,0,0">
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+
+                            <ColumnDefinition Width="*"/>
+
+                            <ColumnDefinition Width="16"/>
+
+                            <ColumnDefinition Width="200"/>
+
+                        </Grid.ColumnDefinitions>
+
+
+                        <StackPanel>
+
+                            <TextBlock Text="Tìm hóa đơn"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#475467"
+                                       Margin="0,0,0,7"/>
+
+
+                            <Border Height="44"
+                                    Background="White"
+                                    BorderBrush="#E4E7EC"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+
+                                        <ColumnDefinition Width="42"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                    </Grid.ColumnDefinitions>
+
+
+                                    <TextBlock Text=""
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="13"
+                                               Foreground="#98A2B3"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+
+                                    <TextBox x:Name="PaymentSearchTextBox"
+                                             Grid.Column="1"
+                                             Height="42"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Padding="0"
+                                             FontSize="12"
+                                             VerticalContentAlignment="Center"
+                                             TextChanged="PaymentSearchTextBox_TextChanged"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </StackPanel>
+
+
+                        <StackPanel Grid.Column="2">
+
+                            <TextBlock Text="Trạng thái"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#475467"
+                                       Margin="0,0,0,7"/>
+
+
+                            <ComboBox x:Name="PaymentStatusComboBox"
+                                      Height="44"
+                                      SelectedIndex="0"
+                                      SelectionChanged="PaymentStatusComboBox_SelectionChanged">
+
+                                <ComboBoxItem Content="Tất cả"
+                                              Tag="All"/>
+
+                                <ComboBoxItem Content="Chờ thanh toán"
+                                              Tag="Pending"/>
+
+                                <ComboBoxItem Content="Đã thanh toán"
+                                              Tag="Paid"/>
+
+                            </ComboBox>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- TABLE -->
+                <!-- ================================================= -->
+
+                <Border Style="{StaticResource CardStyle}"
+                        Padding="0"
+                        Margin="0,20,0,0">
+
+                    <StackPanel>
+
+
+                        <Grid Margin="20,18,20,14">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="1.15*"/>
+
+                                <ColumnDefinition Width="0.85*"/>
+
+                                <ColumnDefinition Width="0.65*"/>
+
+                                <ColumnDefinition Width="1.25*"/>
+
+                                <ColumnDefinition Width="0.95*"/>
+
+                                <ColumnDefinition Width="1.05*"/>
+
+                                <ColumnDefinition Width="0.9*"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock Grid.Column="0"
+                                       Text="BIỂN SỐ"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="LOẠI XE"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="VỊ TRÍ"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="3"
+                                       Text="THỜI GIAN RA"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="4"
+                                       Text="SỐ TIỀN"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="5"
+                                       Text="TRẠNG THÁI"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                            <TextBlock Grid.Column="6"
+                                       Text="THAO TÁC"
+                                       FontSize="9"
+                                       FontWeight="SemiBold"
+                                       Foreground="#98A2B3"/>
+
+                        </Grid>
+
+
+                        <Border Height="1"
+                                Background="#EEF1F5"/>
+
+
+                        <StackPanel x:Name="PaymentRowsPanel"/>
+
+
+                        <Border x:Name="EmptyPaymentsBorder"
+                                Visibility="Collapsed"
+                                Padding="30,46">
+
+                            <StackPanel HorizontalAlignment="Center">
+
+                                <Border Width="52"
+                                        Height="52"
+                                        Background="#F8FAFC"
+                                        CornerRadius="16">
+
+                                    <TextBlock Text=""
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="20"
+                                               Foreground="#98A2B3"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+
+                                </Border>
+
+
+                                <TextBlock Text="Không có hóa đơn phù hợp"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="#475467"
+                                           Margin="0,12,0,0"/>
+
+                                <TextBlock Text="Thử thay đổi từ khóa hoặc trạng thái."
+                                           FontSize="10"
+                                           Foreground="#98A2B3"
+                                           Margin="0,4,0,0"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+
+                        <Border BorderBrush="#EEF1F5"
+                                BorderThickness="0,1,0,0"
+                                Padding="20,14">
+
+                            <TextBlock x:Name="PaymentResultCountTextBlock"
+                                       Text="0 hóa đơn"
+                                       FontSize="10"
+                                       Foreground="#98A2B3"/>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

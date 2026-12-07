@@ -87,6 +87,12 @@ namespace SmartParking.Application.Services
                     "Chỗ đỗ không khả dụng"
                 );
             }
+            if (slot.VehicleType != vehicle.VehicleType)
+        {
+    throw new Exception(
+        "Chỗ đỗ không phù hợp với loại xe"
+    );
+}
 
 
             // 5. Tạo ParkingSession
@@ -154,7 +160,9 @@ namespace SmartParking.Application.Services
 
             // 3. Tự tìm Slot đang Available
             var slot =
-                _slotRepository.GetAvailableSlot();
+    _slotRepository.GetAvailableSlot(
+        vehicle.VehicleType
+    );
 
             if (slot == null)
             {
@@ -241,10 +249,15 @@ namespace SmartParking.Application.Services
 
 
             // 4. Tính phí
-            decimal money =
-                _pricingService.Fee(
-                    vehicle.VehicleType
-                );
+           DateTime exitTime =
+    DateTime.Now;
+
+decimal money =
+    _pricingService.Fee(
+        vehicle.VehicleType,
+        session.EntryTime,
+        exitTime
+    );
 
 
             // 5. Cập nhật ParkingSession

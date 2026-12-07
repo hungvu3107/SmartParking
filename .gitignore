@@ -1,0 +1,22 @@
+﻿
+# SmartParking - Build files
+**/bin/
+**/obj/
+.vs/
+**/publish/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local configuration
+*.user
+*.suo
+*.log
+.env
+.env.local
+secrets.json
+appsettings.Local.json

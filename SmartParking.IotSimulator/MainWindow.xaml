@@ -1,0 +1,1166 @@
+﻿<Window x:Class="SmartParking.IotSimulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Smart Parking - IoT Simulator"
+        Width="1180"
+        Height="760"
+        MinWidth="950"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+
+        <!-- CARD -->
+
+        <Style x:Key="CardStyle"
+               TargetType="Border">
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#E2E8F0"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="CornerRadius"
+                    Value="14"/>
+
+            <Setter Property="Padding"
+                    Value="22"/>
+
+        </Style>
+
+
+        <!-- INPUT -->
+
+        <Style x:Key="InputStyle"
+               TargetType="TextBox">
+
+            <Setter Property="Height"
+                    Value="44"/>
+
+            <Setter Property="FontSize"
+                    Value="15"/>
+
+            <Setter Property="Padding"
+                    Value="12,0"/>
+
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#CBD5E1"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+        </Style>
+
+
+        <!-- PRIMARY BUTTON -->
+
+        <Style x:Key="ActionButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="46"/>
+
+            <Setter Property="FontSize"
+                    Value="14"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="Background"
+                    Value="#4F46E5"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Padding"
+                    Value="18,0"/>
+
+            <Style.Triggers>
+
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+
+                    <Setter Property="Background"
+                            Value="#4338CA"/>
+
+                </Trigger>
+
+                <Trigger Property="IsPressed"
+                         Value="True">
+
+                    <Setter Property="Background"
+                            Value="#3730A3"/>
+
+                </Trigger>
+
+                <Trigger Property="IsEnabled"
+                         Value="False">
+
+                    <Setter Property="Opacity"
+                            Value="0.55"/>
+
+                </Trigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+
+        <!-- SECONDARY BUTTON -->
+
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="36"/>
+
+            <Setter Property="Padding"
+                    Value="14,0"/>
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#CBD5E1"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="Foreground"
+                    Value="#334155"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Style.Triggers>
+
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+
+                    <Setter Property="Background"
+                            Value="#F1F5F9"/>
+
+                </Trigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+
+        <!-- MINIMIZE -->
+
+        <Style x:Key="MinimizeWindowButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Width"
+                    Value="44"/>
+
+            <Setter Property="Height"
+                    Value="36"/>
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="#475569"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontSize"
+                    Value="18"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#E2E8F0"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#CBD5E1"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+        <!-- CLOSE -->
+
+        <Style x:Key="CloseWindowButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Width"
+                    Value="44"/>
+
+            <Setter Property="Height"
+                    Value="36"/>
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="#B91C1C"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontSize"
+                    Value="14"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#DC2626"/>
+
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#B91C1C"/>
+
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+        <!-- RESULT LABEL -->
+
+        <Style x:Key="ResultLabelStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize"
+                    Value="11"/>
+
+            <Setter Property="Foreground"
+                    Value="#94A3B8"/>
+
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+
+        </Style>
+
+
+        <!-- RESULT VALUE -->
+
+        <Style x:Key="ResultValueStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize"
+                    Value="13"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="#1E293B"/>
+
+            <Setter Property="TextWrapping"
+                    Value="Wrap"/>
+
+        </Style>
+
+    </Window.Resources>
+
+
+    <Border Background="#F8FAFC"
+            BorderBrush="#CBD5E1"
+            BorderThickness="1">
+
+        <Grid Margin="28">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="230"/>
+            </Grid.RowDefinitions>
+
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <Grid Grid.Row="0"
+                  Margin="0,0,0,20">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+
+                <Grid Grid.Column="0"
+                      MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+
+                    <StackPanel>
+
+                        <TextBlock Text="SMART PARKING"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="#6366F1"/>
+
+                        <TextBlock Text="IoT Gate Simulator"
+                                   Margin="0,4,0,0"
+                                   FontSize="27"
+                                   FontWeight="Bold"
+                                   Foreground="#0F172A"/>
+
+                        <TextBlock Text="Mô phỏng thiết bị IoT tại cổng vào và cổng ra"
+                                   Margin="0,5,0,0"
+                                   Foreground="#64748B"
+                                   FontSize="13"/>
+
+                    </StackPanel>
+
+
+                    <StackPanel Grid.Column="1"
+                                Margin="20,0,20,0"
+                                HorizontalAlignment="Right">
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+
+                            <Ellipse x:Name="ConnectionStatusDot"
+                                     Width="10"
+                                     Height="10"
+                                     Fill="#F59E0B"
+                                     VerticalAlignment="Center"
+                                     Margin="0,0,8,0"/>
+
+                            <TextBlock x:Name="ConnectionStatusTextBlock"
+                                       Text="Đang kết nối..."
+                                       FontWeight="SemiBold"
+                                       Foreground="#475569"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                        <TextBlock Text="broker.hivemq.com : 1883"
+                                   HorizontalAlignment="Right"
+                                   Margin="0,5,0,8"
+                                   FontSize="12"
+                                   Foreground="#94A3B8"/>
+
+                        <Button x:Name="ReconnectButton"
+                                Content="Kết nối lại"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Right"
+                                Click="ReconnectButton_Click"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Top">
+
+                    <Button Content="—"
+                            ToolTip="Thu nhỏ"
+                            Style="{StaticResource MinimizeWindowButtonStyle}"
+                            Click="MinimizeButton_Click"/>
+
+                    <Button Content="✕"
+                            ToolTip="Thoát"
+                            Margin="4,0,0,0"
+                            Style="{StaticResource CloseWindowButtonStyle}"
+                            Click="CloseButton_Click"/>
+
+                </StackPanel>
+
+            </Grid>
+
+
+            <!-- ================================================= -->
+            <!-- GATES -->
+            <!-- ================================================= -->
+
+            <Grid Grid.Row="1"
+                  Margin="0,0,0,20">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+
+                <!-- ================================================= -->
+                <!-- ENTRY -->
+                <!-- ================================================= -->
+
+                <Border Grid.Column="0"
+                        Style="{StaticResource CardStyle}">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  PanningMode="VerticalOnly">
+
+                        <StackPanel Margin="0,0,8,0">
+
+
+                            <TextBlock Text="CỔNG VÀO"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="#0F172A"/>
+
+                            <TextBlock Text="Giả lập cảm biến nhận diện xe tại cổng vào"
+                                       Margin="0,4,0,0"
+                                       FontSize="12"
+                                       Foreground="#64748B"/>
+
+
+                            <!-- BIỂN SỐ -->
+
+                            <TextBlock Text="Biển số xe"
+                                       Margin="0,22,0,7"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+
+                            <TextBox x:Name="EntryLicensePlateTextBox"
+                                     Style="{StaticResource InputStyle}"
+                                     CharacterCasing="Upper"/>
+
+
+                            <!-- LOẠI XE -->
+
+                            <TextBlock Text="Loại phương tiện"
+                                       Margin="0,16,0,7"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+
+                            <ComboBox x:Name="EntryVehicleTypeComboBox"
+                                      Height="44"
+                                      FontSize="14"
+                                      SelectedIndex="0"
+                                      Padding="8">
+
+                                <ComboBoxItem Content="Xe máy"/>
+                                <ComboBoxItem Content="Ô tô"/>
+
+                            </ComboBox>
+
+
+                            <!-- BUTTON -->
+
+                            <Button x:Name="EntryButton"
+                                    Margin="0,20,0,0"
+                                    Content="MÔ PHỎNG XE VÀO"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Click="EntryButton_Click"/>
+
+
+                            <!-- ENTRY RESULT -->
+
+                            <Border Margin="0,20,0,0"
+                                    Padding="16"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+
+                                <StackPanel>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="KẾT QUẢ HỆ THỐNG"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="#94A3B8"
+                                                   VerticalAlignment="Center"/>
+
+                                        <Border x:Name="EntryStatusBadge"
+                                                Grid.Column="1"
+                                                Padding="9,4"
+                                                Background="#F1F5F9"
+                                                CornerRadius="12">
+
+                                            <TextBlock x:Name="EntryStatusTextBlock"
+                                                       Text="CHỜ"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="#64748B"/>
+
+                                        </Border>
+
+                                    </Grid>
+
+
+                                    <!-- CHƯA CÓ KẾT QUẢ -->
+
+                                    <TextBlock x:Name="EntryResultPlaceholderTextBlock"
+                                               Text="Chưa gửi yêu cầu."
+                                               Margin="0,12,0,0"
+                                               Foreground="#64748B"
+                                               TextWrapping="Wrap"/>
+
+
+                                    <!-- KẾT QUẢ -->
+
+                                    <StackPanel x:Name="EntryResultContentPanel"
+                                                Visibility="Collapsed"
+                                                Margin="0,14,0,0">
+
+
+                                        <!-- PLATE -->
+
+                                        <Border Padding="12"
+                                                Background="White"
+                                                BorderBrush="#E2E8F0"
+                                                BorderThickness="1"
+                                                CornerRadius="8">
+
+                                            <Grid>
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Text="Biển số"
+                                                           Style="{StaticResource ResultLabelStyle}"/>
+
+                                                <TextBlock x:Name="EntryResultPlateTextBlock"
+                                                           Grid.Column="1"
+                                                           Margin="16,0,0,0"
+                                                           HorizontalAlignment="Right"
+                                                           FontSize="16"
+                                                           FontWeight="Bold"
+                                                           Foreground="#0F172A"/>
+
+                                            </Grid>
+
+                                        </Border>
+
+
+                                        <Grid Margin="0,12,0,0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+
+                                            <!-- VEHICLE -->
+
+                                            <Border Grid.Column="0"
+                                                    Padding="11"
+                                                    Background="White"
+                                                    BorderBrush="#E2E8F0"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8">
+
+                                                <StackPanel>
+
+                                                    <TextBlock Text="Loại xe"
+                                                               Style="{StaticResource ResultLabelStyle}"/>
+
+                                                    <TextBlock x:Name="EntryResultVehicleTypeTextBlock"
+                                                               Margin="0,4,0,0"
+                                                               Style="{StaticResource ResultValueStyle}"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+
+                                            <!-- SLOT -->
+
+                                            <Border Grid.Column="2"
+                                                    Padding="11"
+                                                    Background="#EEF2FF"
+                                                    BorderBrush="#C7D2FE"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8">
+
+                                                <StackPanel>
+
+                                                    <TextBlock Text="Vị trí đỗ"
+                                                               Style="{StaticResource ResultLabelStyle}"/>
+
+                                                    <TextBlock x:Name="EntryResultSlotTextBlock"
+                                                               Margin="0,3,0,0"
+                                                               FontSize="18"
+                                                               FontWeight="Bold"
+                                                               Foreground="#4338CA"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </Grid>
+
+
+                                        <!-- ENTRY TIME -->
+
+                                        <Grid Margin="2,12,2,0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="Thời gian vào"
+                                                       Style="{StaticResource ResultLabelStyle}"/>
+
+                                            <TextBlock x:Name="EntryResultTimeTextBlock"
+                                                       Grid.Column="1"
+                                                       Margin="16,0,0,0"
+                                                       HorizontalAlignment="Right"
+                                                       Style="{StaticResource ResultValueStyle}"/>
+
+                                        </Grid>
+
+
+                                        <!-- MESSAGE -->
+
+                                        <TextBlock x:Name="EntryResultMessageTextBlock"
+                                                   Margin="2,12,2,0"
+                                                   FontSize="12"
+                                                   Foreground="#64748B"
+                                                   TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                            </Border>
+
+
+                            <!-- ENTRY BARRIER -->
+
+                            <Border Margin="0,14,0,5"
+                                    Padding="12"
+                                    Background="#F1F5F9"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Barrier"
+                                               Foreground="#64748B"
+                                               VerticalAlignment="Center"/>
+
+                                    <TextBlock x:Name="EntryBarrierTextBlock"
+                                               Grid.Column="1"
+                                               Text="ĐÓNG"
+                                               FontWeight="Bold"
+                                               Foreground="#475569"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Border>
+
+
+                <!-- ================================================= -->
+                <!-- EXIT -->
+                <!-- ================================================= -->
+
+                <Border Grid.Column="2"
+                        Style="{StaticResource CardStyle}">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  PanningMode="VerticalOnly">
+
+                        <StackPanel Margin="0,0,8,0">
+
+
+                            <TextBlock Text="CỔNG RA"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="#0F172A"/>
+
+                            <TextBlock Text="Giả lập cảm biến nhận diện xe tại cổng ra"
+                                       Margin="0,4,0,0"
+                                       FontSize="12"
+                                       Foreground="#64748B"/>
+
+
+                            <!-- PLATE -->
+
+                            <TextBlock Text="Biển số xe"
+                                       Margin="0,22,0,7"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+
+                            <TextBox x:Name="ExitLicensePlateTextBox"
+                                     Style="{StaticResource InputStyle}"
+                                     CharacterCasing="Upper"/>
+
+
+                            <!-- BUTTON -->
+
+                            <Button x:Name="ExitButton"
+                                    Margin="0,20,0,0"
+                                    Content="MÔ PHỎNG XE RA"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Click="ExitButton_Click"/>
+
+
+                            <!-- EXIT RESULT -->
+
+                            <Border Margin="0,20,0,0"
+                                    Padding="16"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+
+                                <StackPanel>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="KẾT QUẢ HỆ THỐNG"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   Foreground="#94A3B8"
+                                                   VerticalAlignment="Center"/>
+
+                                        <Border x:Name="ExitStatusBadge"
+                                                Grid.Column="1"
+                                                Padding="9,4"
+                                                Background="#F1F5F9"
+                                                CornerRadius="12">
+
+                                            <TextBlock x:Name="ExitStatusTextBlock"
+                                                       Text="CHỜ"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="#64748B"/>
+
+                                        </Border>
+
+                                    </Grid>
+
+
+                                    <TextBlock x:Name="ExitResultPlaceholderTextBlock"
+                                               Text="Chưa gửi yêu cầu."
+                                               Margin="0,12,0,0"
+                                               Foreground="#64748B"
+                                               TextWrapping="Wrap"/>
+
+
+                                    <StackPanel x:Name="ExitResultContentPanel"
+                                                Visibility="Collapsed"
+                                                Margin="0,14,0,0">
+
+
+                                        <!-- PLATE -->
+
+                                        <Border Padding="12"
+                                                Background="White"
+                                                BorderBrush="#E2E8F0"
+                                                BorderThickness="1"
+                                                CornerRadius="8">
+
+                                            <Grid>
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Text="Biển số"
+                                                           Style="{StaticResource ResultLabelStyle}"/>
+
+                                                <TextBlock x:Name="ExitResultPlateTextBlock"
+                                                           Grid.Column="1"
+                                                           Margin="16,0,0,0"
+                                                           HorizontalAlignment="Right"
+                                                           FontSize="16"
+                                                           FontWeight="Bold"
+                                                           Foreground="#0F172A"/>
+
+                                            </Grid>
+
+                                        </Border>
+
+
+                                        <!-- SLOT + VEHICLE -->
+
+                                        <Grid Margin="0,12,0,0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+
+                                            <Border Grid.Column="0"
+                                                    Padding="11"
+                                                    Background="White"
+                                                    BorderBrush="#E2E8F0"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8">
+
+                                                <StackPanel>
+
+                                                    <TextBlock Text="Loại xe"
+                                                               Style="{StaticResource ResultLabelStyle}"/>
+
+                                                    <TextBlock x:Name="ExitResultVehicleTypeTextBlock"
+                                                               Margin="0,4,0,0"
+                                                               Style="{StaticResource ResultValueStyle}"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+
+                                            <Border Grid.Column="2"
+                                                    Padding="11"
+                                                    Background="White"
+                                                    BorderBrush="#E2E8F0"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8">
+
+                                                <StackPanel>
+
+                                                    <TextBlock Text="Vị trí"
+                                                               Style="{StaticResource ResultLabelStyle}"/>
+
+                                                    <TextBlock x:Name="ExitResultSlotTextBlock"
+                                                               Margin="0,4,0,0"
+                                                               Style="{StaticResource ResultValueStyle}"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </Grid>
+
+
+                                        <!-- FEE -->
+
+                                        <Border Margin="0,12,0,0"
+                                                Padding="13"
+                                                Background="#ECFDF3"
+                                                BorderBrush="#BBF7D0"
+                                                BorderThickness="1"
+                                                CornerRadius="8">
+
+                                            <Grid>
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel>
+
+                                                    <TextBlock Text="Phí gửi xe"
+                                                               FontSize="11"
+                                                               Foreground="#15803D"/>
+
+                                                    <TextBlock Text="Số tiền cần thanh toán"
+                                                               Margin="0,2,0,0"
+                                                               FontSize="10"
+                                                               Foreground="#64748B"/>
+
+                                                </StackPanel>
+
+                                                <TextBlock x:Name="ExitResultFeeTextBlock"
+                                                           Grid.Column="1"
+                                                           FontSize="20"
+                                                           FontWeight="Bold"
+                                                           Foreground="#15803D"
+                                                           VerticalAlignment="Center"/>
+
+                                            </Grid>
+
+                                        </Border>
+
+
+                                        <!-- PAYMENT -->
+
+                                        <Grid Margin="2,12,2,0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="Thanh toán"
+                                                       Style="{StaticResource ResultLabelStyle}"/>
+
+                                            <TextBlock x:Name="ExitPaymentStatusTextBlock"
+                                                       Grid.Column="1"
+                                                       Margin="16,0,0,0"
+                                                       HorizontalAlignment="Right"
+                                                       Style="{StaticResource ResultValueStyle}"/>
+
+                                        </Grid>
+
+
+                                        <!-- EXIT TIME -->
+
+                                        <Grid Margin="2,8,2,0">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="Thời gian ra"
+                                                       Style="{StaticResource ResultLabelStyle}"/>
+
+                                            <TextBlock x:Name="ExitResultTimeTextBlock"
+                                                       Grid.Column="1"
+                                                       Margin="16,0,0,0"
+                                                       HorizontalAlignment="Right"
+                                                       Style="{StaticResource ResultValueStyle}"/>
+
+                                        </Grid>
+
+
+                                        <TextBlock x:Name="ExitResultMessageTextBlock"
+                                                   Margin="2,12,2,0"
+                                                   FontSize="12"
+                                                   Foreground="#64748B"
+                                                   TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                            </Border>
+
+
+                            <!-- EXIT BARRIER -->
+
+                            <Border Margin="0,14,0,5"
+                                    Padding="12"
+                                    Background="#F1F5F9"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Barrier"
+                                               Foreground="#64748B"
+                                               VerticalAlignment="Center"/>
+
+                                    <TextBlock x:Name="ExitBarrierTextBlock"
+                                               Grid.Column="1"
+                                               Text="ĐÓNG"
+                                               FontWeight="Bold"
+                                               Foreground="#475569"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Border>
+
+            </Grid>
+
+
+            <!-- ================================================= -->
+            <!-- MQTT LOG -->
+            <!-- ================================================= -->
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource CardStyle}"
+                    Padding="18">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+
+                        <StackPanel>
+
+                            <TextBlock Text="MQTT LOG"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#0F172A"/>
+
+                            <TextBlock Text="Theo dõi message MQTT thô để kiểm tra và debug hệ thống"
+                                       FontSize="11"
+                                       Margin="0,2,0,0"
+                                       Foreground="#94A3B8"/>
+
+                        </StackPanel>
+
+
+                        <Button Grid.Column="1"
+                                Content="Xóa log"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="ClearLogButton_Click"/>
+
+                    </Grid>
+
+
+                    <ListBox x:Name="LogListBox"
+                             Grid.Row="1"
+                             Margin="0,12,0,0"
+                             BorderThickness="0"
+                             Background="#F8FAFC"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Border>
+
+</Window>

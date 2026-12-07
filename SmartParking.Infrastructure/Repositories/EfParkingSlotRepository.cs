@@ -1,53 +1,143 @@
 using SmartParking.Application.Interfaces;
+
 using SmartParking.Domain.DomainModels;
 using SmartParking.Domain.Enums;
+
 using SmartParking.Infrastructure.Data;
+
 
 namespace SmartParking.Infrastructure.Repositories
 {
-    public class EfParkingSlotRepository : IParkingSlotRepository
+    public class EfParkingSlotRepository
+        : IParkingSlotRepository
     {
-        private readonly SmartParkingDbContext _db;
+        private readonly SmartParkingDbContext _context;
 
-        public EfParkingSlotRepository(SmartParkingDbContext db)
+
+        // ======================================
+        // CONSTRUCTOR
+        // ======================================
+
+        public EfParkingSlotRepository(
+            SmartParkingDbContext context)
         {
-            _db = db;
+            _context = context;
         }
 
-        public void Add(ParkingSlot slot)
+
+        // ======================================
+        // ADD
+        // ======================================
+
+        public void Add(
+            ParkingSlot slot)
         {
-            _db.ParkingSlots.Add(slot);
-            _db.SaveChanges();
+            _context.ParkingSlots.Add(
+                slot
+            );
+
+            _context.SaveChanges();
         }
 
-        public void Update(ParkingSlot slot)
+
+        // ======================================
+        // UPDATE
+        // ======================================
+
+        public void Update(
+            ParkingSlot slot)
         {
-            _db.ParkingSlots.Update(slot);
-            _db.SaveChanges();
+            var existingSlot =
+                _context.ParkingSlots
+                    .FirstOrDefault(
+                        s => s.ID == slot.ID
+                    );
+
+
+            if (existingSlot == null)
+            {
+                throw new Exception(
+                    "Không tìm thấy ParkingSlot cần cập nhật"
+                );
+            }
+
+
+            existingSlot.SlotNumber =
+                slot.SlotNumber;
+
+            existingSlot.Status =
+                slot.Status;
+
+            existingSlot.ParkingAreaID =
+                slot.ParkingAreaID;
+
+            existingSlot.VehicleType =
+                slot.VehicleType;
+
+
+            _context.SaveChanges();
         }
+
+
+        // ======================================
+        // GET ALL
+        // ======================================
 
         public List<ParkingSlot> GetAll()
         {
-            return _db.ParkingSlots.ToList();
+            return _context
+                .ParkingSlots
+                .ToList();
         }
 
-        public ParkingSlot? GetById(int id)
-        {
-            return _db.ParkingSlots
-                .FirstOrDefault(s => s.ID == id);
-        }
 
-        public ParkingSlot? GetBySlotNumber(string slotNumber)
-        {
-            return _db.ParkingSlots
-                .FirstOrDefault(s => s.SlotNumber == slotNumber);
-        }
+        // ======================================
+        // GET BY ID
+        // ======================================
 
-        public ParkingSlot? GetAvailableSlot()
+        public ParkingSlot? GetById(
+            int id)
         {
-            return _db.ParkingSlots
+            return _context
+                .ParkingSlots
                 .FirstOrDefault(
-                    s => s.Status == ParkingSlotStatus.Available
+                    s => s.ID == id
+                );
+        }
+
+
+        // ======================================
+        // GET BY SLOT NUMBER
+        // ======================================
+
+        public ParkingSlot? GetBySlotNumber(
+            string slotNumber)
+        {
+            return _context
+                .ParkingSlots
+                .FirstOrDefault(
+                    s => s.SlotNumber == slotNumber
+                );
+        }
+
+
+        // ======================================
+        // GET AVAILABLE SLOT
+        // THEO LOẠI XE
+        // ======================================
+
+        public ParkingSlot? GetAvailableSlot(
+            VehicleType vehicleType)
+        {
+            return _context
+                .ParkingSlots
+                .FirstOrDefault(
+                    s =>
+                        s.Status ==
+                            ParkingSlotStatus.Available
+                        &&
+                        s.VehicleType ==
+                            vehicleType
                 );
         }
     }

@@ -4,66 +4,114 @@ using SmartParking.Domain.Enums;
 
 namespace SmartParking.Infrastructure.Repositories
 {
-    public class ParkingSlotRepository : IParkingSlotRepository
+    public class ParkingSlotRepository
+        : IParkingSlotRepository
     {
-        private readonly List<ParkingSlot> _slots = new();
+        private readonly List<ParkingSlot> _slots =
+            new List<ParkingSlot>();
 
-        public void Add(ParkingSlot slot)
+
+        // ======================================
+        // ADD
+        // ======================================
+
+        public void Add(
+            ParkingSlot slot)
         {
-            if (GetById(slot.ID) != null)
-            {
-                throw new Exception(
-                    $"ParkingSlot ID {slot.ID} đã tồn tại"
-                );
-            }
-
-            if (GetBySlotNumber(slot.SlotNumber) != null)
-            {
-                throw new Exception(
-                    $"Chỗ đỗ {slot.SlotNumber} đã tồn tại"
-                );
-            }
-
             _slots.Add(slot);
         }
 
-        public void Update(ParkingSlot slot)
+
+        // ======================================
+        // UPDATE
+        // ======================================
+
+        public void Update(
+            ParkingSlot slot)
         {
-            var existingSlot = GetById(slot.ID);
+            var existingSlot =
+                _slots.FirstOrDefault(
+                    s => s.ID == slot.ID
+                );
+
 
             if (existingSlot == null)
             {
-                throw new Exception("Không tìm thấy chỗ đỗ");
+                throw new Exception(
+                    "Không tìm thấy ParkingSlot cần cập nhật"
+                );
             }
 
-            existingSlot.SlotNumber = slot.SlotNumber;
-            existingSlot.Status = slot.Status;
+
+            existingSlot.SlotNumber =
+                slot.SlotNumber;
+
+            existingSlot.Status =
+                slot.Status;
+
+            existingSlot.ParkingAreaID =
+                slot.ParkingAreaID;
+
+            existingSlot.VehicleType =
+                slot.VehicleType;
         }
+
+
+        // ======================================
+        // GET ALL
+        // ======================================
 
         public List<ParkingSlot> GetAll()
         {
-            return _slots;
+            return _slots.ToList();
         }
 
-        public ParkingSlot? GetById(int id)
+
+        // ======================================
+        // GET BY ID
+        // ======================================
+
+        public ParkingSlot? GetById(
+            int id)
         {
-            return _slots.FirstOrDefault(
-                s => s.ID == id
-            );
+            return _slots
+                .FirstOrDefault(
+                    s => s.ID == id
+                );
         }
 
-        public ParkingSlot? GetBySlotNumber(string slotNumber)
+
+        // ======================================
+        // GET BY SLOT NUMBER
+        // ======================================
+
+        public ParkingSlot? GetBySlotNumber(
+            string slotNumber)
         {
-            return _slots.FirstOrDefault(
-                s => s.SlotNumber == slotNumber
-            );
+            return _slots
+                .FirstOrDefault(
+                    s => s.SlotNumber == slotNumber
+                );
         }
 
-        public ParkingSlot? GetAvailableSlot()
+
+        // ======================================
+        // GET AVAILABLE SLOT
+        // THEO LOẠI XE
+        // ======================================
+
+        public ParkingSlot? GetAvailableSlot(
+            VehicleType vehicleType)
         {
-            return _slots.FirstOrDefault(
-                s => s.Status == ParkingSlotStatus.Available
-            );
+            return _slots
+                .FirstOrDefault(
+                    s =>
+                        s.Status ==
+                            ParkingSlotStatus.Available
+                        &&
+                        s.VehicleType ==
+                            vehicleType
+                );
         }
     }
 }
